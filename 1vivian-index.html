@@ -1,0 +1,1680 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;ABC Logistics • Inventory Command Center&lt;/title&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- Chart.js (CDN) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>:root{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--sfu-red: #A6192E;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--stroke: rgba(255,255,255,0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--text: rgba(255,255,255,0.92);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--muted: rgba(255,255,255,0.68);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--good: #39d98a;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--warn: #f7c948;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--bad:<span class="Apple-converted-space">  </span>#ff4d6d;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--accent: var(--sfu-red);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--shadow: 0 18px 60px rgba(0,0,0,0.60);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--radius: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>*{ box-sizing: border-box; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>html, body{ height: 100%; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--sans);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--text);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>radial-gradient(900px 520px at 15% 10%, rgba(166,25,46,0.55), transparent 62%),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>radial-gradient(900px 520px at 75% 20%, rgba(166,25,46,0.28), transparent 62%),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>radial-gradient(1200px 700px at 50% 110%, rgba(0,0,0,0.95), transparent 60%),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>linear-gradient(180deg, #000000 0%, #120204 45%, #000000 100%);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow-x: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.grid-overlay{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: fixed;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>inset: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background-image:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>linear-gradient(rgba(166,25,46,0.12) 1px, transparent 1px),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>linear-gradient(90deg, rgba(166,25,46,0.12) 1px, transparent 1px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background-size: 48px 48px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>opacity: 0.16;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>pointer-events: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>mask-image: radial-gradient(900px 520px at 50% 0%, black 40%, transparent 82%);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.wrap{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-width: 1160px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0 auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 22px 18px 48px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>z-index: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* ===== Navigation (centered at top) ===== */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.nav{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.30));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: var(--shadow);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(12px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>-webkit-backdrop-filter: blur(12px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: center; /* centered */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0 0 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.nav a.nav-link{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: inline-flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 8px 14px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-decoration: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 900;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.92);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.16);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transition: transform 120ms ease, background 120ms ease, border 120ms ease;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.nav a.nav-link:hover{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transform: translateY(-1px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.12);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(255,255,255,0.22);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.nav a.nav-link:active{ transform: translateY(0px); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.nav a.nav-link.active{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(166,25,46,0.20);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(166,25,46,0.55);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@media (max-width: 900px){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>.nav{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>border-radius: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>flex-wrap: wrap;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>header{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: 1fr auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: start;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@media (max-width: 900px){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>header{ grid-template-columns: 1fr; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.brand{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: flex-start;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>min-width: 260px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.brand-icon{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 44px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 44px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>place-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 14px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.25));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: 0 18px 50px rgba(166,25,46,0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.brand-icon svg{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 26px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 26px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>opacity: 0.95;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>filter: drop-shadow(0 6px 14px rgba(166,25,46,0.18));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.brand-text{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-direction: column;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 6px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.brand-text .org{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display:flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items:center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap:10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>line-height: 1.1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.brand-text .org b{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 860;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.3px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: clamp(18px, 2.5vw, 24px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.brand-text h1{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.3px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 780;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: clamp(22px, 3.1vw, 34px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>line-height: 1.1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.brand-text .sub{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--muted);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12.5px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.statusbar{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: flex-end;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@media (max-width: 900px){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>.statusbar{ justify-content: flex-start; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.chip{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.30));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: var(--shadow);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: inline-flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(12px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>-webkit-backdrop-filter: blur(12px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.dot{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--accent);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 0 3px rgba(166,25,46,0.20);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.chip strong{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 800;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.5px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.chip span{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--muted);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.layout{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: 390px 1fr;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: start;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@media (max-width: 900px){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>.layout{ grid-template-columns: 1fr; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.panel{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.28));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: var(--shadow);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(14px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>-webkit-backdrop-filter: blur(14px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.panel::before{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>content:"";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position:absolute;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>left:0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>top:0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>bottom:0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 3px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, rgba(166,25,46,0.95), rgba(166,25,46,0.12));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>opacity: 0.95;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>pointer-events:none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.panel .hd{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 14px 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid rgba(255,255,255,0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: space-between;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.panel .hd .label{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-direction: column;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 3px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.panel .hd .label b{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.7px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.86);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.panel .hd .label small{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--muted);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.panel .bd{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.form-grid{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.field{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 6px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.field label{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.72);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.4px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>input[type="text"], input[type="number"]{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 12px 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.16);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(0,0,0,0.45);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--text);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>outline: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: inset 0 0 0 1px rgba(0,0,0,0.26);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>input::placeholder{ color: rgba(255,255,255,0.40); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>input:focus{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(166,25,46,0.55);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>0 0 0 4px rgba(166,25,46,0.18),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>inset 0 0 0 1px rgba(0,0,0,0.22);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.row{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: 1fr 130px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.actions{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 4px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>button{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 11px 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 800;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.92);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(166,25,46,0.20);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(166,25,46,0.55);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transition: transform 120ms ease, background 120ms ease, border 120ms ease;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>button:hover{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transform: translateY(-1px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(166,25,46,0.26);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(166,25,46,0.75);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>button:active{ transform: translateY(0px); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-secondary{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(255,255,255,0.16);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-secondary:hover{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.12);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(255,255,255,0.22);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-danger{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,77,109,0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(255,77,109,0.35);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-danger:hover{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,77,109,0.20);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(255,77,109,0.50);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-attn{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,77,109,0.16);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(255,77,109,0.55);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-attn:hover{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,77,109,0.22);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(255,77,109,0.70);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-attn .badge{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-left: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 11px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 2px 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.18);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(0,0,0,0.35);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.92);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: inline-block;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transform: translateY(-1px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hint{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 10px 0 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.65);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12.5px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>line-height: 1.45;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* ===== Inventory Status Summary Bars (below New Entry widget) ===== */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.status-summary{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 14px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-top: 1px solid rgba(255,255,255,0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding-top: 14px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.sum-row{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: 62px 1fr auto auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.sum-label{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.80);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.4px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.sum-track{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.06);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.sum-fill{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 0%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transition: width 220ms ease;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.sum-count{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.82);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>min-width: 40px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: right;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.sum-view{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 8px 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 900;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.16);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.90);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.sum-view:hover{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.12);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(255,255,255,0.22);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.fill-out{ background: rgba(255,77,109,0.75); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.fill-low{ background: rgba(247,201,72,0.80); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.fill-good{ background: rgba(57,217,138,0.80); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.table-tools{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: space-between;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 14px 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid rgba(255,255,255,0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.search{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>min-width: 220px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.search input{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(255,255,255,0.18);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(0,0,0,0.38);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.search input:focus{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: rgba(166,25,46,0.55);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 0 4px rgba(166,25,46,0.16);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.meta{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.66);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>white-space: nowrap;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>table{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-collapse: collapse;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>thead th{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: left;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.78);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.35px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid rgba(255,255,255,0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(0,0,0,0.22);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>tbody td{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid rgba(255,255,255,0.06);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>vertical-align: middle;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>tbody tr:hover{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.04);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.namecell{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>min-width: 180px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.pill{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 11px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 6px 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.06);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.88);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>white-space: nowrap;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.pill.good{ border-color: rgba(57,217,138,0.40); background: rgba(57,217,138,0.12); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.pill.warn{ border-color: rgba(247,201,72,0.40); background: rgba(247,201,72,0.12); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.pill.bad{<span class="Apple-converted-space">  </span>border-color: rgba(255,77,109,0.42); background: rgba(255,77,109,0.12); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.qty{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 900;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.4px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.qty-controls{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: flex-end;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.icon-btn{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 8px 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 900;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.right{ text-align: right; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.empty{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 22px 16px 26px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.70);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>line-height: 1.5;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.footer-note{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 14px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.55);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 11.5px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.toast{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: fixed;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>left: 50%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>bottom: 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transform: translateX(-50%);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(0,0,0,0.65);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.92);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: var(--shadow);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>opacity: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>pointer-events: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transition: opacity 160ms ease, transform 160ms ease;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(10px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>-webkit-backdrop-filter: blur(10px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>z-index: 99;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-width: min(92vw, 760px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>white-space: nowrap;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-overflow: ellipsis;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.toast.show{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>opacity: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transform: translateX(-50%) translateY(-2px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.kbd{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.18);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.06);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-bottom-color: rgba(255,255,255,0.30);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 2px 6px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 11px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.85);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>white-space: nowrap;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.chart-wrap{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 280px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px 16px 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.chart-canvas{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 100% !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 100% !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Alert strip (existing signature move) */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.alert-strip{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0 16px 14px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 14px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,77,109,0.45);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(90deg, rgba(255,77,109,0.18), rgba(0,0,0,0.10));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: 0 18px 50px rgba(255,77,109,0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.86);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.alert-strip.show{ display: block; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Modal */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal-backdrop{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: fixed;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>inset: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(0,0,0,0.55);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(8px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>-webkit-backdrop-filter: blur(8px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>z-index: 120;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal-backdrop.show{ display: flex; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: min(680px, 96vw);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.14);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, rgba(0,0,0,0.78), rgba(0,0,0,0.55));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: 0 28px 90px rgba(0,0,0,0.70);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal::before{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>content:"";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position:absolute;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>left:0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>top:0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>bottom:0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 3px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, rgba(255,77,109,0.95), rgba(255,77,109,0.10));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>opacity: 0.95;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>pointer-events:none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal-hd{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 14px 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid rgba(255,255,255,0.10);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: space-between;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal-hd b{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>letter-spacing: 0.6px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.90);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal-bd{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 14px 16px 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.80);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: var(--mono);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>line-height: 1.55;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.attn-list{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 10px 0 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>list-style: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.attn-item{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.12);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.06);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 14px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: space-between;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.attn-item .left{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display:flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items:center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap:10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>min-width: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.bang{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 22px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 22px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display:grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>place-items:center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 900;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,77,109,0.18);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,77,109,0.50);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.92);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex: 0 0 auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.attn-item .name{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 900;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.92);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-overflow: ellipsis;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>white-space: nowrap;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.attn-item .qtypill{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 6px 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 999px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,77,109,0.45);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(255,77,109,0.12);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.92);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 900;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="grid-overlay" aria-hidden="true"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="wrap"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Centered Top Navigation Bar --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;nav class="nav" aria-label="Primary navigation"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;a class="nav-link active" href="index.html" aria-current="page" title="Go to dashboard"&gt;Dashboard&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- About link points to the attached about file --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;a class="nav-link" href="vivian_about.html" title="Learn more about this project"&gt;About&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;header&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="brand"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="brand-icon" aria-hidden="true" title="Warehouse"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;svg viewBox="0 0 24 24" fill="none" aria-hidden="true"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;path d="M3 9.2 12 4l9 5.2V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.2Z" stroke="rgba(255,255,255,0.92)" stroke-width="1.6" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;path d="M7 21V12h10v9" stroke="rgba(255,255,255,0.70)" stroke-width="1.6" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;path d="M9 14h2v2H9v-2Zm4 0h2v2h-2v-2Z" fill="rgba(166,25,46,0.85)"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;path d="M6 10.8h12" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="brand-text"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="org"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;b&gt;ABC Logistics&lt;/b&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h1&gt;Inventory Command Center&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p class="sub"&gt;localStorage persistence • lightweight dashboard&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="statusbar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="chip" title="Items currently tracked"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="dot" style="background: rgba(255,255,255,0.85); box-shadow: 0 0 0 3px rgba(255,255,255,0.12);"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;strong id="statItems"&gt;0&lt;/strong&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span&gt;items&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="chip" title="Total quantity across all items"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="dot" style="background: var(--good); box-shadow: 0 0 0 3px rgba(57,217,138,0.14);"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;strong id="statTotalQty"&gt;0&lt;/strong&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span&gt;total qty&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="chip" title="Last saved time"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="dot" style="background: var(--sfu-red); box-shadow: 0 0 0 3px rgba(166,25,46,0.20);"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;strong id="statSaved"&gt;—&lt;/strong&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span&gt;saved&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;section class="layout"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- LEFT: Add / Manage --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="panel"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="hd"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="label"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;b&gt;New Entry&lt;/b&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;small&gt;Add an item to inventory&lt;/small&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="pill" id="storageBadge" title="Shows whether your browser supports localStorage"&gt;Storage: ✓&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="bd"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;form id="addForm" class="form-grid" autocomplete="off"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="field"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;label for="itemName"&gt;Item Name&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;!-- UPDATED per request: disallow alphanumeric by enforcing letters/spaces only --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;input id="itemName" type="text" placeholder="e.g., HDMI Cable" maxlength="60"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>pattern="[A-Za-z\s]+"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>title="Item Name must contain letters and spaces only (no numbers)."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>required /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="row"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="field"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label for="qty"&gt;Quantity&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input id="qty" type="number" placeholder="0" min="0" step="1" required /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="field"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;&amp;nbsp;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button type="submit" id="addBtn" title="Add item (Enter)"&gt;Add&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="actions"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button type="button" class="btn-secondary" id="seedBtn" title="Add a few demo items"&gt;Seed Demo&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button type="button" class="btn-secondary" id="exportBtn" title="Copy inventory JSON to clipboard"&gt;Export&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button type="button" class="btn-attn" id="attnBtn" title="See items below minimum quantity"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Requires attention &lt;span class="badge" id="attnBadge"&gt;0&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button type="button" class="btn-danger" id="clearBtn" title="Remove everything from inventory"&gt;Clear All&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Status Summary Bars --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="status-summary" aria-label="Inventory status summary"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="sum-row"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="sum-label"&gt;Out&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="sum-track"&gt;&lt;div id="fillOut" class="sum-fill fill-out"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="countOut" class="sum-count"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button type="button" class="sum-view" id="viewOut"&gt;View more&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="sum-row"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="sum-label"&gt;Low&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="sum-track"&gt;&lt;div id="fillLow" class="sum-fill fill-low"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="countLow" class="sum-count"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button type="button" class="sum-view" id="viewLow"&gt;View more&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="sum-row"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="sum-label"&gt;Good&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="sum-track"&gt;&lt;div id="fillGood" class="sum-fill fill-good"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div id="countGood" class="sum-count"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button type="button" class="sum-view" id="viewGood"&gt;View more&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="hint"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>Tips: Use &lt;span class="kbd"&gt;Enter&lt;/span&gt; to add. Click &lt;span class="kbd"&gt;+ / −&lt;/span&gt; to adjust quantity.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>Data persists via &lt;span class="kbd"&gt;localStorage&lt;/span&gt; (stays after refresh).</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- RIGHT: Chart + Table --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="panel"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="table-tools"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="search"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input id="searchInput" type="text" placeholder="Search items..." /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="meta" id="filterMeta"&gt;Showing 0&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="meta"&gt;Sort:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button type="button" class="icon-btn btn-secondary" id="sortName" title="Sort by name"&gt;Name&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button type="button" class="icon-btn btn-secondary" id="sortQty" title="Sort by quantity"&gt;Qty&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="alertStrip" class="alert-strip"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>⚠ Attention: &lt;span id="alertStripCount"&gt;0&lt;/span&gt; item(s) are below the minimum quantity of 10.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="chart-wrap"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;canvas id="invChart" class="chart-canvas" aria-label="Inventory bar chart"&gt;&lt;/canvas&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="overflow:auto;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;table aria-label="Inventory list"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;thead&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;th style="width: 60%;"&gt;Item&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;th class="right" style="width: 22%;"&gt;Quantity&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;th class="right" style="width: 18%;"&gt;Actions&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/thead&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;tbody id="tbody"&gt;&lt;/tbody&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/table&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div id="emptyState" class="empty" style="display:none;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>No items yet. Add your first inventory entry on the left.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="footer-note"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ABC Logistics • All data stored locally in your browser (no server)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- Attention Modal (re-used for status view-more, too) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="modal-hd"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;b id="modalTitle"&gt;Requires attention summary&lt;/b&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button type="button" class="btn-secondary icon-btn" id="modalCloseBtn" title="Close"&gt;Close&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="modal-bd"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="modalDesc"&gt;Items below the minimum quantity (&lt;b&gt;10&lt;/b&gt;) are listed below:&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;ul id="attnList" class="attn-list"&gt;&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="attnEmpty" style="margin-top:10px; color: rgba(255,255,255,0.70); display:none;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>No items currently require attention.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="toast" class="toast" role="status" aria-live="polite"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>(function(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const STORAGE_KEY = "inventory_command_center_v1";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const LOW_THRESHOLD = 10;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const el = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>storageBadge: document.getElementById("storageBadge"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>statItems: document.getElementById("statItems"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>statTotalQty: document.getElementById("statTotalQty"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>statSaved: document.getElementById("statSaved"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>addForm: document.getElementById("addForm"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>itemName: document.getElementById("itemName"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>qty: document.getElementById("qty"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tbody: document.getElementById("tbody"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>emptyState: document.getElementById("emptyState"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>searchInput: document.getElementById("searchInput"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>filterMeta: document.getElementById("filterMeta"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>seedBtn: document.getElementById("seedBtn"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>exportBtn: document.getElementById("exportBtn"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>clearBtn: document.getElementById("clearBtn"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>sortName: document.getElementById("sortName"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>sortQty: document.getElementById("sortQty"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>toast: document.getElementById("toast"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>chartCanvas: document.getElementById("invChart"),</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// signature + attention</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>attnBtn: document.getElementById("attnBtn"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>attnBadge: document.getElementById("attnBadge"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>alertStrip: document.getElementById("alertStrip"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>alertStripCount: document.getElementById("alertStripCount"),</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// modal</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>modalBackdrop: document.getElementById("modalBackdrop"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>modalCloseBtn: document.getElementById("modalCloseBtn"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>modalTitle: document.getElementById("modalTitle"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>modalDesc: document.getElementById("modalDesc"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>attnList: document.getElementById("attnList"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>attnEmpty: document.getElementById("attnEmpty"),</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// summary bars</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>fillOut: document.getElementById("fillOut"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>fillLow: document.getElementById("fillLow"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>fillGood: document.getElementById("fillGood"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>countOut: document.getElementById("countOut"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>countLow: document.getElementById("countLow"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>countGood: document.getElementById("countGood"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>viewOut: document.getElementById("viewOut"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>viewLow: document.getElementById("viewLow"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>viewGood: document.getElementById("viewGood"),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const state = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>items: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>savedAt: null,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>sort: { key: "name", dir: "asc" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>filter: "",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>lowSet: new Set(),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>let invChart = null;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function supportsLocalStorage(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const k="__t";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>localStorage.setItem(k,"1");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>localStorage.removeItem(k);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}catch(e){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function uid(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return Math.random().toString(16).slice(2) + "-" + Date.now().toString(16);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function normalizeName(name){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return name.trim().replace(/\s+/g, " ");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// UPDATED per request: validate name is letters/spaces only (no numbers)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function isValidItemName(name){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const clean = normalizeName(name);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return /^[A-Za-z\s]+$/.test(clean);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function qtyStatus(q){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (q &lt;= 0) return { label: "Out", cls: "bad" };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (q &lt; LOW_THRESHOLD) return { label: "Low", cls: "warn" };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return { label: "Good", cls: "good" };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function showToast(msg){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.toast.textContent = msg;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.toast.classList.add("show");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>window.clearTimeout(showToast._t);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>showToast._t = window.setTimeout(()=&gt; el.toast.classList.remove("show"), 1600);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function save(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const payload = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>items: state.items,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>savedAt: new Date().toISOString()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>state.savedAt = payload.savedAt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>renderStats();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function load(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const raw = localStorage.getItem(STORAGE_KEY);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(!raw) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const data = JSON.parse(raw);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (data &amp;&amp; Array.isArray(data.items)){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>state.items = data.items</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>.filter(x =&gt; x &amp;&amp; typeof x.name === "string")</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>.map(x =&gt; ({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>id: String(x.id || uid()),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>name: normalizeName(String(x.name)),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>qty: Number.isFinite(Number(x.qty)) ? Math.max(0, Math.floor(Number(x.qty))) : 0</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>}));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>state.savedAt = data.savedAt || null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}catch(e){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>console.warn("Could not parse inventory storage:", e);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function renderStats(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.statItems.textContent = String(state.items.length);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const total = state.items.reduce((acc, it)=&gt; acc + (Number(it.qty) || 0), 0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.statTotalQty.textContent = String(total);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (state.savedAt){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const d = new Date(state.savedAt);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const hh = String(d.getHours()).padStart(2,"0");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const mm = String(d.getMinutes()).padStart(2,"0");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const ss = String(d.getSeconds()).padStart(2,"0");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>el.statSaved.textContent = `${hh}:${mm}:${ss}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>el.statSaved.textContent = "—";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function getVisibleItems(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const f = state.filter.trim().toLowerCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let list = state.items.slice();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (f){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>list = list.filter(it =&gt; it.name.toLowerCase().includes(f));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const { key, dir } = state.sort;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>list.sort((a,b)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>let cmp = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (key === "name") cmp = a.name.localeCompare(b.name);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>else if (key === "qty") cmp = (a.qty - b.qty);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return dir === "asc" ? cmp : -cmp;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return list;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function getItemsByStatus(status){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (status === "Out") return state.items.filter(it =&gt; it.qty &lt;= 0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (status === "Low") return state.items.filter(it =&gt; it.qty &gt; 0 &amp;&amp; it.qty &lt; LOW_THRESHOLD);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (status === "Good") return state.items.filter(it =&gt; it.qty &gt;= LOW_THRESHOLD);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function getLowItems(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return state.items.filter(it =&gt; it.qty &lt; LOW_THRESHOLD);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>/* Audio notifier (existing) */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>let audioCtx = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function playLowStockTone(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const now = audioCtx.currentTime;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const o1 = audioCtx.createOscillator();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const g1 = audioCtx.createGain();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>o1.type = "sine";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>o1.frequency.setValueAtTime(880, now);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>o1.frequency.setValueAtTime(740, now+0.10);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>g1.gain.setValueAtTime(0.0001, now);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>g1.gain.exponentialRampToValueAtTime(0.12, now+0.02);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>g1.gain.exponentialRampToValueAtTime(0.0001, now+0.18);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>o1.connect(g1).connect(audioCtx.destination);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>o1.start(now);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>o1.stop(now+0.20);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const o2 = audioCtx.createOscillator();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const g2 = audioCtx.createGain();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>o2.type = "triangle";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>o2.frequency.setValueAtTime(660, now+0.22);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>g2.gain.setValueAtTime(0.0001, now+0.22);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>g2.gain.exponentialRampToValueAtTime(0.10, now+0.24);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>g2.gain.exponentialRampToValueAtTime(0.0001, now+0.40);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>o2.connect(g2).connect(audioCtx.destination);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>o2.start(now+0.22);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>o2.stop(now+0.42);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}catch(e){}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>/* Chart plugins */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const AttentionMarkersPlugin = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>id: "attentionMarkers",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>afterDatasetsDraw(chart){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const { ctx } = chart;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const datasetMeta = chart.getDatasetMeta(0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (!datasetMeta || !datasetMeta.data) return;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.save();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.font = "900 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.textAlign = "center";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.textBaseline = "middle";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>datasetMeta.data.forEach((bar, idx) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const value = chart.data.datasets[0].data[idx];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (typeof value !== "number") return;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (value &lt; LOW_THRESHOLD){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>const x = bar.x;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>const y = bar.y - 10;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>ctx.beginPath();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>ctx.fillStyle = "rgba(255,77,109,0.18)";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>ctx.strokeStyle = "rgba(255,77,109,0.65)";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>ctx.lineWidth = 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>ctx.arc(x, y, 9, 0, Math.PI*2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>ctx.fill();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>ctx.stroke();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>ctx.fillStyle = "rgba(255,255,255,0.92)";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>ctx.fillText("!", x, y+1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>ctx.restore();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function ensureChart(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (invChart) return;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>Chart.defaults.color = "rgba(255,255,255,0.78)";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>Chart.defaults.font.family = getComputedStyle(document.documentElement).getPropertyValue("--mono").trim() || undefined;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ctx = el.chartCanvas.getContext("2d");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>invChart = new Chart(ctx, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>type: "bar",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>data: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>labels: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>datasets: [{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>label: "Quantity",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>data: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>backgroundColor: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>borderColor: [],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>borderWidth: 1,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>borderRadius: 8,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>maxBarThickness: 46</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>options: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>responsive: true,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>maintainAspectRatio: false,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>animation: { duration: 250 },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>plugins: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>legend: { display: false },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>tooltip: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>backgroundColor: "rgba(0,0,0,0.75)",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>borderColor: "rgba(255,255,255,0.14)",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>borderWidth: 1,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>titleColor: "rgba(255,255,255,0.92)",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>bodyColor: "rgba(255,255,255,0.80)",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>callbacks: { label: (c) =&gt; `Qty: ${c.parsed.y}` }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>scales: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>x: { ticks: { autoSkip: true, maxRotation: 0 }, grid: { color: "rgba(255,255,255,0.06)" } },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>y: { beginAtZero: true, grid: { color: "rgba(255,255,255,0.06)" }, ticks: { precision: 0 } }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>plugins: [AttentionMarkersPlugin]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function updateChart(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ensureChart();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const labels = state.items.map(it =&gt; it.name);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const values = state.items.map(it =&gt; it.qty);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const bg = values.map(v =&gt; v &lt; LOW_THRESHOLD ? "rgba(255,77,109,0.55)" : "rgba(166,25,46,0.55)");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const br = values.map(v =&gt; v &lt; LOW_THRESHOLD ? "rgba(255,77,109,0.95)" : "rgba(166,25,46,0.95)");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>invChart.data.labels = labels;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>invChart.data.datasets[0].data = values;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>invChart.data.datasets[0].backgroundColor = bg;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>invChart.data.datasets[0].borderColor = br;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>invChart.update();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function updateAttentionUI(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const low = getLowItems();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.attnBadge.textContent = String(low.length);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.alertStripCount.textContent = String(low.length);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (low.length &gt; 0) el.alertStrip.classList.add("show");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>else el.alertStrip.classList.remove("show");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function updateSummaryBars(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const out = getItemsByStatus("Out");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const low = getItemsByStatus("Low");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const good = getItemsByStatus("Good");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const total = state.items.length || 1;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.countOut.textContent = String(out.length);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.countLow.textContent = String(low.length);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.countGood.textContent = String(good.length);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.fillOut.style.width = `${Math.round((out.length / total) * 100)}%`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.fillLow.style.width = `${Math.round((low.length / total) * 100)}%`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.fillGood.style.width = `${Math.round((good.length / total) * 100)}%`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.viewOut.disabled = out.length === 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.viewLow.disabled = low.length === 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.viewGood.disabled = good.length === 0;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>[el.viewOut, el.viewLow, el.viewGood].forEach(btn=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (btn.disabled){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>btn.style.opacity = "0.45";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>btn.style.cursor = "not-allowed";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>btn.style.opacity = "1";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>btn.style.cursor = "pointer";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function openModal(title, descHtml, items){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.modalTitle.textContent = title;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.modalDesc.innerHTML = descHtml;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>renderList(items);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.modalBackdrop.classList.add("show");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function closeModal(){ el.modalBackdrop.classList.remove("show"); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function renderList(items){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.attnList.innerHTML = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!items || items.length === 0){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>el.attnEmpty.style.display = "block";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.attnEmpty.style.display = "none";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const sorted = items.slice().sort((a,b)=&gt; a.qty - b.qty);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (const it of sorted){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const li = document.createElement("li");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>li.className = "attn-item";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const left = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>left.className = "left";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const bang = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>bang.className = "bang";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>bang.textContent = "!";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const name = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>name.className = "name";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>name.textContent = it.name;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>left.appendChild(bang);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>left.appendChild(name);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const qty = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>qty.className = "qtypill";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>qty.textContent = `Qty: ${it.qty}`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>li.appendChild(left);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>li.appendChild(qty);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>el.attnList.appendChild(li);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function handleLowTransitions(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const currentLow = new Set(state.items.filter(it =&gt; it.qty &lt; LOW_THRESHOLD).map(it =&gt; it.id));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let newlyLow = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (const id of currentLow){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (!state.lowSet.has(id)) newlyLow++;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>state.lowSet = currentLow;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (newlyLow &gt; 0) playLowStockTone();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function render(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const items = getVisibleItems();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.tbody.innerHTML = "";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.filterMeta.textContent = `Showing ${items.length}${state.filter ? ` (filtered)` : ""}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.emptyState.style.display = items.length === 0 ? "block" : "none";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (const it of items){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const tr = document.createElement("tr");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const tdName = document.createElement("td");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const nameWrap = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>nameWrap.className = "namecell";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const status = qtyStatus(it.qty);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const statusPill = document.createElement("span");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>statusPill.className = `pill ${status.cls}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>statusPill.textContent = status.label;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>statusPill.title = "Stock status";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const nameText = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>nameText.style.display = "grid";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>nameText.style.gap = "3px";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const main = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>main.textContent = it.name;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>main.style.fontWeight = "780";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const meta = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>meta.textContent = `ID: ${it.id.slice(0,8)} • Stored locally`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>meta.style.fontFamily = "var(--mono)";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>meta.style.fontSize = "11px";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>meta.style.color = "rgba(255,255,255,0.55)";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>nameText.appendChild(main);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>nameText.appendChild(meta);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>nameWrap.appendChild(statusPill);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>nameWrap.appendChild(nameText);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tdName.appendChild(nameWrap);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const tdQty = document.createElement("td");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tdQty.className = "right";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const qtySpan = document.createElement("span");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>qtySpan.className = "qty";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>qtySpan.textContent = String(it.qty);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tdQty.appendChild(qtySpan);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const tdAct = document.createElement("td");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tdAct.className = "right";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const controls = document.createElement("div");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>controls.className = "qty-controls";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const btnMinus = document.createElement("button");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnMinus.type = "button";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnMinus.className = "icon-btn btn-secondary";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnMinus.textContent = "−";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnMinus.title = "Decrease quantity";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnMinus.addEventListener("click", ()=&gt; updateQty(it.id, it.qty - 1));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const btnPlus = document.createElement("button");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnPlus.type = "button";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnPlus.className = "icon-btn";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnPlus.textContent = "+";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnPlus.title = "Increase quantity";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnPlus.addEventListener("click", ()=&gt; updateQty(it.id, it.qty + 1));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const btnDel = document.createElement("button");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnDel.type = "button";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnDel.className = "icon-btn btn-danger";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnDel.textContent = "Del";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnDel.title = "Delete item";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>btnDel.addEventListener("click", ()=&gt; removeItem(it.id));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>controls.appendChild(btnMinus);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>controls.appendChild(btnPlus);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>controls.appendChild(btnDel);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tdAct.appendChild(controls);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tr.appendChild(tdName);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tr.appendChild(tdQty);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tr.appendChild(tdAct);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>el.tbody.appendChild(tr);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>renderStats();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>updateChart();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>updateAttentionUI();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>updateSummaryBars();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function upsertItem(name, qty){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const clean = normalizeName(name);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// UPDATED per request: block any name that contains numbers (alphanumeric)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!isValidItemName(clean)){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showToast("Item Name must use letters and spaces only (no numbers).");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>el.itemName.focus();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const q = Math.max(0, Math.floor(Number(qty)));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const existing = state.items.find(it =&gt; it.name.toLowerCase() === clean.toLowerCase());</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (existing){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>existing.qty = Math.max(0, existing.qty + q);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>save();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>handleLowTransitions();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>render();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showToast(`Updated "${existing.name}" (+${q})`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>state.items.push({ id: uid(), name: clean, qty: q });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>save();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>handleLowTransitions();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>render();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>showToast(`Added "${clean}"`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function updateQty(id, newQty){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const it = state.items.find(x =&gt; x.id === id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!it) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>it.qty = Math.max(0, Math.floor(Number(newQty)));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>save();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>handleLowTransitions();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>render();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function removeItem(id){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const idx = state.items.findIndex(x =&gt; x.id === id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (idx === -1) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const removed = state.items[idx];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>state.items.splice(idx, 1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>save();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>handleLowTransitions();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>render();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>showToast(`Deleted "${removed.name}"`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function clearAll(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (state.items.length === 0){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showToast("Nothing to clear");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ok = confirm("Clear ALL inventory items? This cannot be undone.");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!ok) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>state.items = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>save();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>handleLowTransitions();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>render();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>showToast("Inventory cleared");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function seedDemo(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const demo = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>["HDMI Cable", 7],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>["USB-C Hub", 12],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>["Ethernet Cable", 0],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>["Notebook", 25],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>["AA Batteries", 9],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (const [n,q] of demo) upsertItem(n,q);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>async function exportJSON(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const payload = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>exportedAt: new Date().toISOString(),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>items: state.items</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const text = JSON.stringify(payload, null, 2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>await navigator.clipboard.writeText(text);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showToast("Export copied to clipboard");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}catch(e){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>window.prompt("Copy your inventory JSON:", text);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function setSort(key){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (state.sort.key === key){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>state.sort.dir = (state.sort.dir === "asc") ? "desc" : "asc";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>state.sort.key = key;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>state.sort.dir = "asc";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>render();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// ===== Init =====</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const okStorage = supportsLocalStorage();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!okStorage){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.storageBadge.textContent = "Storage: ✕";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.storageBadge.className = "pill bad";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.addForm.querySelectorAll("input,button").forEach(n =&gt; n.disabled = true);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.emptyState.style.display = "block";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.emptyState.textContent = "localStorage is not available in this browser context (or is blocked).";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.storageBadge.textContent = "Storage: ✓";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.storageBadge.className = "pill good";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>load();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ensureChart();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// initialize lowSet based on loaded data (no tone on refresh)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>state.lowSet = new Set(state.items.filter(it =&gt; it.qty &lt; LOW_THRESHOLD).map(it =&gt; it.id));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>render();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Add form handler</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.addForm.addEventListener("submit", (e)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>e.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const name = el.itemName.value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const qty = el.qty.value;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const clean = normalizeName(name);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!clean){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showToast("Enter an item name");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>el.itemName.focus();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// UPDATED per request: catch invalid names before adding</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!isValidItemName(clean)){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showToast("Item Name must use letters and spaces only (no numbers).");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>el.itemName.focus();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (qty === "" || !Number.isFinite(Number(qty)) || Number(qty) &lt; 0){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>showToast("Enter a valid quantity (0 or more)");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>el.qty.focus();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>upsertItem(clean, qty);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.itemName.value = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.qty.value = "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>el.itemName.focus();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Search filter</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.searchInput.addEventListener("input", ()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>state.filter = el.searchInput.value || "";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>render();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Buttons</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.seedBtn.addEventListener("click", seedDemo);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.exportBtn.addEventListener("click", exportJSON);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.clearBtn.addEventListener("click", clearAll);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.sortName.addEventListener("click", ()=&gt; setSort("name"));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.sortQty.addEventListener("click", ()=&gt; setSort("qty"));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Existing "Requires attention" modal (below 10)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.attnBtn.addEventListener("click", ()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const low = getLowItems();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>openModal(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"Requires attention summary",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>`Items below the minimum quantity (&lt;b&gt;${LOW_THRESHOLD}&lt;/b&gt;) are listed below:`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>low</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// View more per-status</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.viewOut.addEventListener("click", ()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const out = getItemsByStatus("Out");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>openModal(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"Out of stock",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"These items are currently &lt;b&gt;Out&lt;/b&gt; (quantity = 0):",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>out</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.viewLow.addEventListener("click", ()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const low = getItemsByStatus("Low");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>openModal(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"Low stock",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>`These items are &lt;b&gt;Low&lt;/b&gt; (quantity 1–${LOW_THRESHOLD-1}):`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>low</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.viewGood.addEventListener("click", ()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const good = getItemsByStatus("Good");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>openModal(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>"Good stock",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>`These items are &lt;b&gt;Good&lt;/b&gt; (quantity ≥ ${LOW_THRESHOLD}):`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>good</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Modal controls</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.modalCloseBtn.addEventListener("click", closeModal);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.modalBackdrop.addEventListener("click", (e)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (e.target === el.modalBackdrop) closeModal();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>window.addEventListener("keydown", (e)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const isMac = navigator.platform.toUpperCase().includes("MAC");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const mod = isMac ? e.metaKey : e.ctrlKey;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (mod &amp;&amp; e.key.toLowerCase() === "k"){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>e.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>el.searchInput.focus();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (e.key === "Escape") closeModal();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>})();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
